@@ -22,11 +22,7 @@ module ImmosquareConstants
       end
 
       def to_json(*)
-        {
-          :local  => @local,
-          :public => @public,
-          :client => @client
-        }.to_json(*)
+        to_hash.to_json(*)
       end
 
       def to_hash
