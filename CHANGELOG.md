@@ -1,3 +1,11 @@
+## [0.1.19] - 2026-12-26
+
+### Changed
+- ip: `get_my_ip_from_aws` is renamed `my_ip_from_aws`. The old name still works, prints a deprecation warning and will be removed on or after 2027-01
+
+### Fixed
+- ip: the socket used to find the local IP is closed even when the lookup fails
+
 ## [0.1.18] - 2026-09-30
 - **FIXED**: The public IP lookup (`checkip.amazonaws.com`, used by `get_ips`, `get_my_ip_from_aws` and the `get_client_ip` fallback) now has 2s connect and read timeouts, so a slow endpoint no longer holds the calling thread for up to two minutes
 
