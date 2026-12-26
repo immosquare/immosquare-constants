@@ -1,6 +1,6 @@
 ---
 created_at: "2023-10-06"
-updated_at: "2026-09-30"
+updated_at: "2026-12-26"
 locale: en
 tags:
   - app:immosquare-constants
@@ -111,17 +111,17 @@ ips = ImmosquareConstants::Ip.get_ips(request)
 ips.each do |key, value|
   puts "#{key} => #{value}"
 end
-# :local => 192.168.1.100
-# :public => 203.0.113.1
-# :client => 10.0.0.1
+# local => 192.168.1.100
+# public => 203.0.113.1
+# client => 10.0.0.1
 
 # Iterate with an index
 ips.each_with_index do |(key, value), index|
   puts "#{index}: #{key} => #{value}"
 end
-# 0: :local => 192.168.1.100
-# 1: :public => 203.0.113.1
-# 2: :client => 10.0.0.1
+# 0: local => 192.168.1.100
+# 1: public => 203.0.113.1
+# 2: client => 10.0.0.1
 ```
 
 ## Looking up locale native names and CSS color hex values
@@ -188,10 +188,10 @@ The three patterns all carry the `/i` flag, so the upper-case character classes 
 **`email`** matches a full email address:
 
 ```ruby
-email = "test@test.com"
+email = "test@example.com"
 valid = ImmosquareConstants::Regex.email.match?(email)
 puts "Email: #{email} is valid? => #{valid}"
-# => Email: test@test.com is valid? => true
+# => Email: test@example.com is valid? => true
 ```
 
 To validate an email format using a regular expression:
@@ -203,10 +203,10 @@ validates_format_of :email, :with => ImmosquareConstants::Regex.email
 **`email_in_string`** matches an email embedded in a string:
 
 ```ruby
-text   = "Contact us at test@test.com for more info or <test2@test2.fr>"
+text   = "Contact us at test@example.com for more info or <test2@example.org>"
 emails = text.scan(ImmosquareConstants::Regex.email_in_string)
 puts emails.inspect
-# => ["test@test.com", "test2@test2.fr"]
+# => ["test@example.com", "test2@example.org"]
 ```
 
 ## Running the immosquare-constants test suite with RSpec
@@ -245,7 +245,7 @@ Run tests with more details:
 # Show detailed output
 bundle exec rspec --format documentation
 
-# Show only failing tests
+# Compact output: one character per example
 bundle exec rspec --format progress
 
 # Run tests and stop on first failure
