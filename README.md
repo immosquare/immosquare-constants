@@ -97,8 +97,8 @@ public_ip = ImmosquareConstants::Ip.get_ips(request)&.public
 
 **Intelligent proxy handling.** The IP detection uses a smart hierarchy:
 1. `HTTP_X_REAL_IP` header (often set by load balancers/proxies)
-2. `request.ip` (Rails intelligent method)
-3. `request.remote_ip` (direct connection IP)
+2. `request.ip` (Rack: the address of the connection, or the last `X-Forwarded-For` address that is not a trusted proxy)
+3. `request.remote_ip` (Rails: the address computed by the `ActionDispatch::RemoteIp` middleware)
 
 This ensures accurate client IP detection even behind proxies, load balancers, or CDNs.
 
